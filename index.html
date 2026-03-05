@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rentify - Car & Bike Rentals</title>
+    <style>
+        :root {
+            --primary-color: #1E3A8A; /* Navy blue */
+            --secondary-color: #3B82F6; /* Bright blue */
+            --light-color: #FFFFFF; /* White */
+            --dark-color: #000000; /* Black */
+            --white: #ffffff;
+            --black: #000000;
+            --shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            --background-color: #3B82F6; /* Blue background */
+            --box-color: #FFFFFF; /* White boxes */
+            --text-color: #000000; /* Black text */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: var(--box-color);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            margin: 20px 0;
+            color: var(--text-color);
+            border: 1px solid #E5E7EB;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        h1, h2, h3 {
+            color: var(--text-color);
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        h1 {
+            color: var(--primary-color);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            color: var(--text-color);
+            background-color: var(--box-color);
+            font-weight: 600;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.3);
+            background-color: #F9FAFB;
+        }
+
+        input::placeholder {
+            color: #6B7280;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .secondary-btn {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .secondary-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .toggle-form {
+            color: var(--primary-color);
+            cursor: pointer;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .options-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .option-card {
+            width: 48%;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            border-radius: 12px;
+            background-color: var(--box-color);
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border: 2px solid #E5E7EB;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .option-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border-color: var(--primary-color);
+            background-color: #F3F4F6;
+        }
+
+        .option-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .vehicle-list {
+            margin-top: 20px;
+        }
+
+        .vehicle-card {
+            background-color: var(--box-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-color);
+            border: 2px solid #E5E7EB;
+            animation: slideIn 0.5s ease-out;
+            transition: all 0.3s;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .vehicle-card h3 {
+            color: var(--text-color);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .vehicle-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .detail-item span:first-child {
+            font-weight: 700;
+            color: var(--text-color);
+        }
+
+        .book-btn {
+            margin-top: 10px;
+        }
+
+        .availability {
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .available {
+            background-color: #D1FAE5; /* Light green */
+            color: #065F46; /* Dark green */
+        }
+
+        .unavailable {
+            background-color: #FEE2E2; /* Light red */
+            color: #991B1B; /* Dark red */
+        }
+
+        .back-btn {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .tab-container {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #E5E7EB; /* Light gray */
+            border: none;
+            border-radius: 8px 8px 0 0;
+            margin-right: 5px;
+            font-weight: 700;
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .success-message {
+            color: #065F46; /* Dark green */
+            background-color: #D1FAE5; /* Light green */
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 2px solid #10B981;
+            animation: pulse 2s infinite;
+        }
+
+        .app-title {
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        .app-subtitle {
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .header-btn {
+            width: auto;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+
+        .booking-card {
+            background-color: var(--box-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-color);
+            border: 2px solid #E5E7EB;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .booking-card h3 {
+            color: var(--text-color);
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .booking-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .no-bookings {
+            text-align: center;
+            padding: 20px;
+            color: #6B7280;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px;
+            }
+            
+            .options-container {
+                flex-direction: column;
+            }
+            
+            .option-card {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .header-actions {
+                position: static;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="app-title">Rentify</h1>
+        <p class="app-subtitle">Car & Bike Rentals</p>
+        
+        <!-- Header Actions (My Bookings & Logout) -->
+        <div class="header-actions hidden" id="header-actions">
+            <button class="header-btn secondary-btn" onclick="showMyBookings()">
+                <i class="fas fa-calendar-alt"></i> My Bookings
+            </button>
+            <button class="header-btn" id="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+        
+        <!-- Login/Signup Page -->
+        <div id="auth-page" class="card">
+            <div class="logo">Rentify</div>
+            
+            <!-- Login Form -->
+            <div id="login-form">
+                <h2>Login to Your Account</h2>
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password">
+                </div>
+                <button id="login-btn">Login</button>
+                <p class="text-center mt-20">New user? <span class="toggle-form" onclick="showSignup()">Create an account</span></p>
+            </div>
+            
+            <!-- Signup Form -->
+            <div id="signup-form" class="hidden">
+                <h2>Create New Account</h2>
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="signup-phone">Phone Number</label>
+                    <input type="tel" id="signup-phone" placeholder="Enter your phone number">
+                </div>
+                <div class="form-group">
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password">
+                </div>
+                <button id="signup-btn">Sign Up</button>
+                <p class="text-center mt-20">Already have an account? <span class="toggle-form" onclick="showLogin()">Login here</span></p>
+            </div>
+        </div>
+        
+        <!-- Main Options Page -->
+        <div id="options-page" class="card hidden">
+            <h2>Welcome to Rentify</h2>
+            <p class="text-center mb-20">What would you like to do today?</p>
+            
+            <div class="options-container">
+                <div class="option-card" onclick="showRentOption('take')">
+                    <i class="fas fa-car"></i>
+                    <h3>Take Rent</h3>
+                    <p>Rent a car or bike for your needs</p>
+                </div>
+                <div class="option-card" onclick="showRentOption('give')">
+                    <i class="fas fa-key"></i>
+                    <h3>Give Rent</h3>
+                    <p>List your vehicle for others to rent</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Take Rent Page -->
+        <div id="take-rent-page" class="card hidden">
+            <button class="back-btn" onclick="showOptionsPage()"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2>Rent a Vehicle</h2>
+            
+            <div class="form-group">
+                <label for="location-filter">Filter by Location</label>
+                <select id="location-filter">
+                    <option value="">All Locations</option>
+                    <option value="Tambaram">Tambaram</option>
+                    <option value="Guduvanchery">Guduvanchery</option>
+                    <option value="Anna Nagar">Anna Nagar</option>
+                    <option value="Velachery">Velachery</option>
+                    <option value="Guindy">Guindy</option>
+                </select>
+            </div>
+            
+            <div class="tab-container">
+                <div class="tab active" onclick="changeTab('cars-tab')">Cars</div>
+                <div class="tab" onclick="changeTab('bikes-tab')">Bikes</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="rent-date">Date</label>
+                <input type="date" id="rent-date">
+            </div>
+            
+            <div class="form-group">
+                <label for="rent-time">Time</label>
+                <input type="time" id="rent-time">
+            </div>
+            
+            <div class="form-group">
+                <label for="rent-hours">Number of Hours</label>
+                <input type="number" id="rent-hours" min="1" value="1">
+            </div>
+            
+            <div class="tab-content active" id="cars-tab">
+                <h3>Available Cars</h3>
+                <div class="vehicle-list" id="car-list">
+                    <!-- Car listings will be added here by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="tab-content" id="bikes-tab">
+                <h3>Available Bikes</h3>
+                <div class="vehicle-list" id="bike-list">
+                    <!-- Bike listings will be added here by JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Give Rent Page -->
+        <div id="give-rent-page" class="card hidden">
+            <button class="back-btn" onclick="showOptionsPage()"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2>List Your Vehicle</h2>
+            
+            <div class="form-group">
+                <label for="vehicle-type">Vehicle Type</label>
+                <select id="vehicle-type">
+                    <option value="">Select Vehicle Type</option>
+                    <option value="car">Car</option>
+                    <option value="bike">Bike</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="vehicle-model">Model</label>
+                <input type="text" id="vehicle-model" placeholder="e.g., Honda City, Royal Enfield">
+            </div>
+            
+            <div class="form-group">
+                <label for="vehicle-color">Color</label>
+                <input type="text" id="vehicle-color" placeholder="e.g., Red, Blue">
+            </div>
+            
+            <div class="form-group">
+                <label for="vehicle-mileage">Mileage (km/l)</label>
+                <input type="number" id="vehicle-mileage" placeholder="e.g., 15, 20">
+            </div>
+            
+            <div class="form-group">
+                <label for="vehicle-location">Location</label>
+                <select id="vehicle-location">
+                    <option value="">Select Location</option>
+                    <option value="Tambaram">Tambaram</option>
+                    <option value="Guduvanchery">Guduvanchery</option>
+                    <option value="Anna Nagar">Anna Nagar</option>
+                    <option value="Velachery">Velachery</option>
+                    <option value="Guindy">Guindy</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="vehicle-number">Vehicle Number</label>
+                <input type="text" id="vehicle-number" placeholder="e.g., TN01AB1234">
+            </div>
+            
+            <div class="form-group">
+                <label for="owner-phone">Your Phone Number</label>
+                <input type="tel" id="owner-phone" placeholder="For contact purposes">
+            </div>
+            
+            <div class="form-group">
+                <label for="rent-price">Rent Price (per hour)</label>
+                <input type="number" id="rent-price" placeholder="e.g., 200, 500">
+            </div>
+            
+            <button id="list-vehicle-btn">List Vehicle</button>
+        </div>
+        
+        <!-- My Bookings Page -->
+        <div id="my-bookings-page" class="card hidden">
+            <button class="back-btn" onclick="showOptionsPage()"><i class="fas fa-arrow-left"></i> Back</button>
+            <h2>My Bookings</h2>
+            
+            <div id="bookings-list">
+                <!-- Bookings will be added here by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Confirmation Page -->
+        <div id="confirmation-page" class="card hidden">
+            <div class="success-message">
+                <i class="fas fa-check-circle" style="font-size: 3rem; color: #10B981;"></i>
+                <h2>Booking Confirmed!</h2>
+                <p id="confirmation-details"></p>
+            </div>
+            <button onclick="showOptionsPage()">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // Sample database for users and vehicles
+        let users = [];
+        let vehicles = [
+            // Tambaram - Cars
+            {
+                id: 1,
+                type: 'car',
+                model: 'Maruti Swift',
+                color: 'Red',
+                mileage: 20,
+                location: 'Tambaram',
+                vehicleNumber: 'TN01AB1234',
+                ownerPhone: '9876543210',
+                rentPrice: 500,
+                bookings: []
+            },
+            {
+                id: 2,
+                type: 'car',
+                model: 'Hyundai Creta',
+                color: 'White',
+                mileage: 16,
+                location: 'Tambaram',
+                vehicleNumber: 'TN01CD5678',
+                ownerPhone: '8765432109',
+                rentPrice: 800,
+                bookings: []
+            },
+            // Tambaram - Bikes
+            {
+                id: 3,
+                type: 'bike',
+                model: 'Royal Enfield Classic 350',
+                color: 'Black',
+                mileage: 35,
+                location: 'Tambaram',
+                vehicleNumber: 'TN01EF9012',
+                ownerPhone: '7654321098',
+                rentPrice: 200,
+                bookings: []
+            },
+            {
+                id: 4,
+                type: 'bike',
+                model: 'Yamaha MT-15',
+                color: 'Blue',
+                mileage: 45,
+                location: 'Tambaram',
+                vehicleNumber: 'TN01GH3456',
+                ownerPhone: '6543210987',
+                rentPrice: 250,
+                bookings: []
+            },
+            // Guduvanchery - Cars
+            {
+                id: 5,
+                type: 'car',
+                model: 'Tata Nexon',
+                color: 'Blue',
+                mileage: 18,
+                location: 'Guduvanchery',
+                vehicleNumber: 'TN02AB1234',
+                ownerPhone: '9876543211',
+                rentPrice: 600,
+                bookings: []
+            },
+            {
+                id: 6,
+                type: 'car',
+                model: 'Mahindra Thar',
+                color: 'Black',
+                mileage: 12,
+                location: 'Guduvanchery',
+                vehicleNumber: 'TN02CD5678',
+                ownerPhone: '8765432110',
+                rentPrice: 1200,
+                bookings: []
+            },
+            // Guduvanchery - Bikes
+            {
+                id: 7,
+                type: 'bike',
+                model: 'Honda Activa',
+                color: 'White',
+                mileage: 50,
+                location: 'Guduvanchery',
+                vehicleNumber: 'TN02EF9012',
+                ownerPhone: '7654321099',
+                rentPrice: 150,
+                bookings: []
+            },
+            {
+                id: 8,
+                type: 'bike',
+                model: 'Bajaj Pulsar 150',
+                color: 'Red',
+                mileage: 40,
+                location: 'Guduvanchery',
+                vehicleNumber: 'TN02GH3456',
+                ownerPhone: '6543210988',
+                rentPrice: 180,
+                bookings: []
+            },
+            // Anna Nagar - Cars
+            {
+                id: 9,
+                type: 'car',
+                model: 'Toyota Innova',
+                color: 'Silver',
+                mileage: 12,
+                location: 'Anna Nagar',
+                vehicleNumber: 'TN03AB1234',
+                ownerPhone: '9876543212',
+                rentPrice: 1000,
+                bookings: []
+            },
+            {
+                id: 10,
+                type: 'car',
+                model: 'Maruti Baleno',
+                color: 'Gray',
+                mileage: 22,
+                location: 'Anna Nagar',
+                vehicleNumber: 'TN03CD5678',
+                ownerPhone: '8765432111',
+                rentPrice: 550,
+                bookings: []
+            },
+            // Anna Nagar - Bikes
+            {
+                id: 11,
+                type: 'bike',
+                model: 'TVS Apache RTR 160',
+                color: 'Yellow',
+                mileage: 45,
+                location: 'Anna Nagar',
+                vehicleNumber: 'TN03EF9012',
+                ownerPhone: '7654321100',
+                rentPrice: 220,
+                bookings: []
+            },
+            {
+                id: 12,
+                type: 'bike',
+                model: 'KTM Duke 200',
+                color: 'Orange',
+                mileage: 35,
+                location: 'Anna Nagar',
+                vehicleNumber: 'TN03GH3456',
+                ownerPhone: '6543210989',
+                rentPrice: 300,
+                bookings: []
+            },
+            // Velachery - Cars
+            {
+                id: 13,
+                type: 'car',
+                model: 'Hyundai i20',
+                color: 'Red',
+                mileage: 18,
+                location: 'Velachery',
+                vehicleNumber: 'TN04AB1234',
+                ownerPhone: '9876543213',
+                rentPrice: 600,
+                bookings: []
+            },
+            {
+                id: 14,
+                type: 'car',
+                model: 'Honda City',
+                color: 'White',
+                mileage: 17,
+                location: 'Velachery',
+                vehicleNumber: 'TN04CD5678',
+                ownerPhone: '8765432112',
+                rentPrice: 700,
+                bookings: []
+            },
+            // Velachery - Bikes
+            {
+                id: 15,
+                type: 'bike',
+                model: 'Royal Enfield Bullet 350',
+                color: 'Green',
+                mileage: 30,
+                location: 'Velachery',
+                vehicleNumber: 'TN04EF9012',
+                ownerPhone: '7654321101',
+                rentPrice: 250,
+                bookings: []
+            },
+            {
+                id: 16,
+                type: 'bike',
+                model: 'Suzuki Gixxer SF',
+                color: 'Blue',
+                mileage: 50,
+                location: 'Velachery',
+                vehicleNumber: 'TN04GH3456',
+                ownerPhone: '6543210990',
+                rentPrice: 200,
+                bookings: []
+            },
+            // Guindy - Cars
+            {
+                id: 17,
+                type: 'car',
+                model: 'Kia Seltos',
+                color: 'Blue',
+                mileage: 16,
+                location: 'Guindy',
+                vehicleNumber: 'TN05AB1234',
+                ownerPhone: '9876543214',
+                rentPrice: 900,
+                bookings: []
+            },
+            {
+                id: 18,
+                type: 'car',
+                model: 'MG Hector',
+                color: 'Black',
+                mileage: 14,
+                location: 'Guindy',
+                vehicleNumber: 'TN05CD5678',
+                ownerPhone: '8765432113',
+                rentPrice: 1100,
+                bookings: []
+            },
+            // Guindy - Bikes
+            {
+                id: 19,
+                type: 'bike',
+                model: 'Hero Splendor',
+                color: 'Black',
+                mileage: 65,
+                location: 'Guindy',
+                vehicleNumber: 'TN05EF9012',
+                ownerPhone: '7654321102',
+                rentPrice: 120,
+                bookings: []
+            },
+            {
+                id: 20,
+                type: 'bike',
+                model: 'Jawa Perak',
+                color: 'Black',
+                mileage: 30,
+                location: 'Guindy',
+                vehicleNumber: 'TN05GH3456',
+                ownerPhone: '6543210991',
+                rentPrice: 350,
+                bookings: []
+            }
+        ];
+
+        // Current user session
+        let currentUser = null;
+
+        // DOM Elements
+        const authPage = document.getElementById('auth-page');
+        const loginForm = document.getElementById('login-form');
+        const signupForm = document.getElementById('signup-form');
+        const optionsPage = document.getElementById('options-page');
+        const takeRentPage = document.getElementById('take-rent-page');
+        const giveRentPage = document.getElementById('give-rent-page');
+        const myBookingsPage = document.getElementById('my-bookings-page');
+        const confirmationPage = document.getElementById('confirmation-page');
+        const carList = document.getElementById('car-list');
+        const bikeList = document.getElementById('bike-list');
+        const bookingsList = document.getElementById('bookings-list');
+        const headerActions = document.getElementById('header-actions');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if there's a logged-in user in localStorage
+            const storedUser = localStorage.getItem('currentUser');
+            if (storedUser) {
+                currentUser = JSON.parse(storedUser);
+                showOptionsPage();
+                headerActions.classList.remove('hidden');
+            } else {
+                showAuthPage();
+            }
+        });
+
+        // Show authentication page
+        function showAuthPage() {
+            authPage.classList.remove('hidden');
+            optionsPage.classList.add('hidden');
+            takeRentPage.classList.add('hidden');
+            giveRentPage.classList.add('hidden');
+            myBookingsPage.classList.add('hidden');
+            confirmationPage.classList.add('hidden');
+            headerActions.classList.add('hidden');
+            showLogin();
+        }
+
+        // Show login form
+        function showLogin() {
+            loginForm.classList.remove('hidden');
+            signupForm.classList.add('hidden');
+        }
+
+        // Show signup form
+        function showSignup() {
+            loginForm.classList.add('hidden');
+            signupForm.classList.remove('hidden');
+        }
+
+        // Show options page
+        function showOptionsPage() {
+            authPage.classList.add('hidden');
+            optionsPage.classList.remove('hidden');
+            takeRentPage.classList.add('hidden');
+            giveRentPage.classList.add('hidden');
+            myBookingsPage.classList.add('hidden');
+            confirmationPage.classList.add('hidden');
+            headerActions.classList.remove('hidden');
+        }
+
+        // Show take or give rent option
+        function showRentOption(option) {
+            if (option === 'take') {
+                takeRentPage.classList.remove('hidden');
+                optionsPage.classList.add('hidden');
+                updateVehicleList();
+            } else {
+                giveRentPage.classList.remove('hidden');
+                optionsPage.classList.add('hidden');
+            }
+        }
+
+        // Show My Bookings page
+        function showMyBookings() {
+            optionsPage.classList.add('hidden');
+            myBookingsPage.classList.remove('hidden');
+            updateBookingsList();
+        }
+
+        // Change between cars and bikes tabs
+        function changeTab(tabId) {
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Activate clicked tab
+            event.target.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Update vehicle list based on availability and location filter
+        function updateVehicleList() {
+            const date = document.getElementById('rent-date').value;
+            const time = document.getElementById('rent-time').value;
+            const hours = parseInt(document.getElementById('rent-hours').value) || 1;
+            const locationFilter = document.getElementById('location-filter').value;
+            
+            // Clear current listings
+            carList.innerHTML = '';
+            bikeList.innerHTML = '';
+            
+            if (!date || !time) {
+                carList.innerHTML = '<p>Please select date and time to see availability</p>';
+                bikeList.innerHTML = '<p>Please select date and time to see availability</p>';
+                return;
+            }
+            
+            const startDateTime = new Date(`${date}T${time}`);
+            const endDateTime = new Date(startDateTime.getTime() + hours * 60 * 60 * 1000);
+            
+            // Filter and display available vehicles
+            vehicles.forEach(vehicle => {
+                // Apply location filter
+                if (locationFilter && vehicle.location !== locationFilter) {
+                    return;
+                }
+                
+                const isAvailable = !vehicle.bookings.some(booking => {
+                    const bookingStart = new Date(booking.startDateTime);
+                    const bookingEnd = new Date(booking.endDateTime);
+                    return (startDateTime < bookingEnd && endDateTime > bookingStart);
+                });
+                
+                const vehicleCard = document.createElement('div');
+                vehicleCard.className = 'vehicle-card';
+                
+                vehicleCard.innerHTML = `
+                    <h3>${vehicle.model}</h3>
+                    <div class="vehicle-details">
+                        <div class="detail-item"><span>Color:</span> <span>${vehicle.color}</span></div>
+                        <div class="detail-item"><span>Mileage:</span> <span>${vehicle.mileage} km/l</span></div>
+                        <div class="detail-item"><span>Location:</span> <span>${vehicle.location}</span></div>
+                        <div class="detail-item"><span>Price:</span> <span>₹${vehicle.rentPrice}/hr</span></div>
+                        <div class="detail-item"><span>Vehicle No:</span> <span>${vehicle.vehicleNumber}</span></div>
+                    </div>
+                    <div class="availability ${isAvailable ? 'available' : 'unavailable'}">
+                        ${isAvailable ? 'Available' : 'Not Available'}
+                    </div>
+                    ${isAvailable ? 
+                        `<button class="book-btn" onclick="bookVehicle(${vehicle.id})">Book Now</button>` : 
+                        ''}
+                `;
+                
+                if (vehicle.type === 'car') {
+                    carList.appendChild(vehicleCard);
+                } else {
+                    bikeList.appendChild(vehicleCard);
+                }
+            });
+            
+            if (carList.children.length === 0) {
+                carList.innerHTML = '<p>No cars available for the selected time slot and location</p>';
+            }
+            
+            if (bikeList.children.length === 0) {
+                bikeList.innerHTML = '<p>No bikes available for the selected time slot and location</p>';
+            }
+        }
+
+        // Update My Bookings list
+        function updateBookingsList() {
+            bookingsList.innerHTML = '';
+            
+            let userBookings = [];
+            
+            // Find all bookings for the current user
+            vehicles.forEach(vehicle => {
+                vehicle.bookings.forEach(booking => {
+                    if (booking.userId === currentUser.username) {
+                        userBookings.push({
+                            vehicle: vehicle,
+                            booking: booking
+                        });
+                    }
+                });
+            });
+            
+            if (userBookings.length === 0) {
+                bookingsList.innerHTML = '<div class="no-bookings">You have no bookings yet.</div>';
+                return;
+            }
+            
+            // Sort bookings by start date (newest first)
+            userBookings.sort((a, b) => new Date(b.booking.startDateTime) - new Date(a.booking.startDateTime));
+            
+            // Display bookings
+            userBookings.forEach(item => {
+                const bookingCard = document.createElement('div');
+                bookingCard.className = 'booking-card';
+                
+                const startDateTime = new Date(item.booking.startDateTime);
+                const endDateTime = new Date(item.booking.endDateTime);
+                const hours = Math.round((endDateTime - startDateTime) / (1000 * 60 * 60));
+                const totalPrice = hours * item.vehicle.rentPrice;
+                
+                const options = { 
+                    weekday: 'short', 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                };
+                
+                const formattedStart = startDateTime.toLocaleDateString('en-US', options);
+                const formattedEnd = endDateTime.toLocaleDateString('en-US', options);
+                
+                bookingCard.innerHTML = `
+                    <h3>${item.vehicle.model} (${item.vehicle.type})</h3>
+                    <div class="booking-details">
+                        <div class="detail-item"><span>Vehicle No:</span> <span>${item.vehicle.vehicleNumber}</span></div>
+                        <div class="detail-item"><span>Location:</span> <span>${item.vehicle.location}</span></div>
+                        <div class="detail-item"><span>Pickup:</span> <span>${formattedStart}</span></div>
+                        <div class="detail-item"><span>Return:</span> <span>${formattedEnd}</span></div>
+                        <div class="detail-item"><span>Hours:</span> <span>${hours}</span></div>
+                        <div class="detail-item"><span>Total Price:</span> <span>₹${totalPrice}</span></div>
+                    </div>
+                    <div class="availability available">
+                        Booked
+                    </div>
+                `;
+                
+                bookingsList.appendChild(bookingCard);
+            });
+        }
+
+        // Book a vehicle
+        function bookVehicle(vehicleId) {
+            const vehicle = vehicles.find(v => v.id === vehicleId);
+            if (!vehicle) return;
+            
+            const date = document.getElementById('rent-date').value;
+            const time = document.getElementById('rent-time').value;
+            const hours = parseInt(document.getElementById('rent-hours').value) || 1;
+            
+            if (!date || !time) {
+                alert('Please select date and time');
+                return;
+            }
+            
+            const startDateTime = new Date(`${date}T${time}`);
+            const endDateTime = new Date(startDateTime.getTime() + hours * 60 * 60 * 1000);
+            
+            // Add booking
+            vehicle.bookings.push({
+                userId: currentUser.username,
+                startDateTime: startDateTime.toISOString(),
+                endDateTime: endDateTime.toISOString()
+            });
+            
+            // Save to localStorage
+            localStorage.setItem('vehicles', JSON.stringify(vehicles));
+            
+            // Show confirmation
+            showConfirmation(vehicle, startDateTime, endDateTime, hours);
+        }
+
+        // Show booking confirmation
+        function showConfirmation(vehicle, startDateTime, endDateTime, hours) {
+            takeRentPage.classList.add('hidden');
+            confirmationPage.classList.remove('hidden');
+            
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            
+            const formattedStart = startDateTime.toLocaleDateString('en-US', options);
+            const formattedEnd = endDateTime.toLocaleDateString('en-US', options);
+            const totalPrice = hours * vehicle.rentPrice;
+            
+            document.getElementById('confirmation-details').innerHTML = `
+                <p><strong>Vehicle:</strong> ${vehicle.model} (${vehicle.type})</p>
+                <p><strong>Color:</strong> ${vehicle.color}</p>
+                <p><strong>Vehicle Number:</strong> ${vehicle.vehicleNumber}</p>
+                <p><strong>Pickup Location:</strong> ${vehicle.location}</p>
+                <p><strong>Owner Contact:</strong> ${vehicle.ownerPhone}</p>
+                <p><strong>Pickup Time:</strong> ${formattedStart}</p>
+                <p><strong>Return Time:</strong> ${formattedEnd}</p>
+                <p><strong>Total Hours:</strong> ${hours}</p>
+                <p><strong>Total Price:</strong> ₹${totalPrice}</p>
+            `;
+        }
+
+        // Event Listeners
+        document.getElementById('login-btn').addEventListener('click', () => {
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!username || !password) {
+                alert('Please enter both username and password');
+                return;
+            }
+            
+            // In a real app, you would verify against a database
+            const user = users.find(u => u.username === username && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showOptionsPage();
+                headerActions.classList.remove('hidden');
+            } else {
+                alert('Invalid username or password');
+            }
+        });
+
+        document.getElementById('signup-btn').addEventListener('click', () => {
+            const name = document.getElementById('signup-name').value;
+            const phone = document.getElementById('signup-phone').value;
+            const username = document.getElementById('signup-username').value;
+            const password = document.getElementById('signup-password').value;
+            
+            if (!name || !phone || !username || !password) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            if (users.some(u => u.username === username)) {
+                alert('Username already exists');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                name,
+                phone,
+                username,
+                password
+            };
+            
+            users.push(newUser);
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('users', JSON.stringify(users));
+            showOptionsPage();
+            headerActions.classList.remove('hidden');
+        });
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showAuthPage();
+        });
+
+        document.getElementById('list-vehicle-btn').addEventListener('click', () => {
+            const type = document.getElementById('vehicle-type').value;
+            const model = document.getElementById('vehicle-model').value;
+            const color = document.getElementById('vehicle-color').value;
+            const mileage = document.getElementById('vehicle-mileage').value;
+            const location = document.getElementById('vehicle-location').value;
+            const vehicleNumber = document.getElementById('vehicle-number').value;
+            const ownerPhone = document.getElementById('owner-phone').value;
+            const rentPrice = document.getElementById('rent-price').value;
+            
+            if (!type || !model || !color || !mileage || !location || !vehicleNumber || !ownerPhone || !rentPrice) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            // Create new vehicle
+            const newVehicle = {
+                id: vehicles.length > 0 ? Math.max(...vehicles.map(v => v.id)) + 1 : 1,
+                type,
+                model,
+                color,
+                mileage: parseInt(mileage),
+                location,
+                vehicleNumber,
+                ownerPhone,
+                rentPrice: parseInt(rentPrice),
+                bookings: []
+            };
+            
+            vehicles.push(newVehicle);
+            localStorage.setItem('vehicles', JSON.stringify(vehicles));
+            alert('Vehicle listed successfully!');
+            showOptionsPage();
+        });
+
+        // Update vehicle list when date/time/location changes
+        document.getElementById('rent-date').addEventListener('change', updateVehicleList);
+        document.getElementById('rent-time').addEventListener('change', updateVehicleList);
+        document.getElementById('rent-hours').addEventListener('change', updateVehicleList);
+        document.getElementById('location-filter').addEventListener('change', updateVehicleList);
+    </script>
+</body>
+</html>
